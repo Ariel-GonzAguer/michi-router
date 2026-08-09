@@ -4,6 +4,13 @@ Todas las notas de cambios importantes a este proyecto seguiran el formato
 [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y este proyecto
 sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## 3.3.2 - 9 de agosto de 2026
+
+### Cambiado
+- Refactorización del componente Protected y lógica de enrutamiento
+- Mejoras en la validación de URLs y manejo de errores
+- Actualización de dependencias postcss y nanoid
+
 ## 3.3.1 - 23 de julio de 2026
 
 ### Corregido
