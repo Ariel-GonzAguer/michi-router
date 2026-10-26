@@ -4,6 +4,11 @@ Todas las notas de cambios importantes a este proyecto seguiran el formato
 [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y este proyecto
 sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## 3.3.3 - 26 de octubre de 2026
+
+### Cambiado
+- Actualización de dependencias varias
+
 ## 3.3.2 - 9 de agosto de 2026
 
 ### Cambiado
