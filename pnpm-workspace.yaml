@@ -6,5 +6,7 @@ minimumReleaseAgeExclude:
   - postcss@8.5.23
   - nanoid@3.3.17
 overrides:
+  '@vitest/mocker@>=2.1.0-beta.7 <4.1.12': ^4.1.12
   nanoid@<3.3.17: ^3.3.17
   postcss@<=8.5.22: ^8.5.23
+  vitest@>=2.1.0 <4.1.11: ^4.1.11
