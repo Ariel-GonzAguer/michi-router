@@ -10,7 +10,7 @@ export type {
   RouteParams,
   RouterContextType,
   RouterLocation,
-  RouterProviderProps
+  RouterProviderProps,
 } from './types';
 export { RouterProvider, Link, useLocation, useNavigate, useParams } from './Michi-router';
 export { default as Protected } from './Protected';

@@ -119,6 +119,9 @@ export default function App() {
 
 ## 6. API clave para agentes
 
+- `Link`
+  - Solo rutas internas (`to`); renderiza un `<a>` real.
+  - Respeta Ctrl/Cmd/Shift/Alt+click y `target`: un `Ctrl+click` o `<Link to="/terminos" target="_blank">` abre la ruta interna en nueva pestaña sin secuestrar la SPA.
 - `navigate(to, options?)`
   - `to`: ruta interna (`/dashboard`, `/users/1?tab=a#top`)
   - `options.replace?: boolean`

@@ -1,6 +1,6 @@
-import React, { useEffect } from "react";
-import { useNavigate } from "./Michi-router";
-import { ProtectedProps, ProtectedConfig } from "./types";
+import React, { useEffect } from 'react';
+import { useNavigate } from './Michi-router';
+import { ProtectedProps, ProtectedConfig } from './types';
 import { resolveInternalPath } from './path-utils';
 
 /**
@@ -20,7 +20,7 @@ const getSafeRedirectionPath = (path: string): string => {
 
 export default function Protected<TUser = unknown>({
   children,
-  configObject
+  configObject,
 }: ProtectedProps<TUser>): React.ReactElement | null {
   const navigate = useNavigate();
 
@@ -34,11 +34,13 @@ export default function Protected<TUser = unknown>({
    * @property {React.ReactNode} [loadingComponent] - Componente personalizado opcional para mostrar mientras carga.
    * @property {string} [defaultMessage] - Mensaje por defecto a mostrar si no se provee loadingComponent.
    */
+  const hasValidConfig = Boolean(configObject?.states);
+
   const config: ProtectedConfig<TUser> = {
     states: configObject?.states || { user: null, isLoading: false },
-    redirectionPath: configObject?.redirectionPath || "/",
+    redirectionPath: configObject?.redirectionPath || '/',
     loadingComponent: configObject?.loadingComponent || null,
-    defaultMessage: configObject?.defaultMessage || undefined
+    defaultMessage: configObject?.defaultMessage || undefined,
   };
 
   const safeRedirectionPath = getSafeRedirectionPath(config.redirectionPath);
@@ -46,7 +48,15 @@ export default function Protected<TUser = unknown>({
   const { user, isLoading } = config.states;
 
   useEffect(() => {
-    if (!isLoading && !user) {
+    if (!hasValidConfig) {
+      console.error(
+        'Componente Protected: El objeto de configuración es inválido. Este es el formato esperado:\n{\n  states: { user: any; isLoading: boolean };\n  redirectionPath: string;\n  loadingComponent?: React.ReactNode;\n  defaultMessage?: string;\n}'
+      );
+    }
+  }, [hasValidConfig]);
+
+  useEffect(() => {
+    if (hasValidConfig && !isLoading && !user) {
       if (safeRedirectionPath !== config.redirectionPath) {
         console.warn(
           `Protected: redirectionPath inseguro bloqueado ("${config.redirectionPath}"). Se usa "/" como fallback.`
@@ -54,12 +64,9 @@ export default function Protected<TUser = unknown>({
       }
       navigate(safeRedirectionPath, { replace: true });
     }
-  }, [isLoading, user, navigate, safeRedirectionPath, config.redirectionPath]);
+  }, [hasValidConfig, isLoading, user, navigate, safeRedirectionPath, config.redirectionPath]);
 
-  if (!configObject?.states) {
-    console.error(
-      "Componente Protected: El objeto de configuración es inválido. Este es el formato esperado:\n{\n  states: { user: any; isLoading: boolean };\n  redirectionPath: string;\n  loadingComponent?: React.ReactNode;\n  defaultMessage?: string;\n}"
-    );
+  if (!hasValidConfig) {
     return null;
   }
 

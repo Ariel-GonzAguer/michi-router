@@ -1,2 +1,5 @@
 node_modules
 para-ariel.md
+.commandcode
+dist
+coverage

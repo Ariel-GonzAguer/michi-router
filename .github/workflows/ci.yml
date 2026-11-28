@@ -57,7 +57,7 @@ jobs:
         run: pnpm run build:bundle
 
       - name: Run tests
-        run: pnpm test
+        run: pnpm run coverage
 
       - name: Verify size budgets
         run: pnpm run size:check

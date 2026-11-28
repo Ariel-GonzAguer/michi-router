@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { createEvent, fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Link, RouterProvider, useLocation, useNavigate, useParams } from '../Michi-router';
@@ -61,7 +61,7 @@ describe('RouterProvider core', () => {
         basename="/app"
         routes={[
           { path: '/home', component: <Home /> },
-          { path: '/about', component: <div>About page</div> }
+          { path: '/about', component: <div>About page</div> },
         ]}
       >
         <div>404</div>
@@ -92,7 +92,7 @@ describe('RouterProvider core', () => {
       <RouterProvider
         routes={[
           { path: '/', component: <Home /> },
-          { path: '/search', component: <Search /> }
+          { path: '/search', component: <Search /> },
         ]}
       />
     );
@@ -139,12 +139,19 @@ describe('RouterProvider core', () => {
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
     render(
-      <RouterProvider routes={[{ path: '/', component: (
-        <>
-          <Link to="/dashboard">Dashboard</Link>
-          <Link to="https://evil.test/phish">External</Link>
-        </>
-      ) }]}>
+      <RouterProvider
+        routes={[
+          {
+            path: '/',
+            component: (
+              <>
+                <Link to="/dashboard">Dashboard</Link>
+                <Link to="https://evil.test/phish">External</Link>
+              </>
+            ),
+          },
+        ]}
+      >
         <div>404</div>
       </RouterProvider>
     );
@@ -160,5 +167,42 @@ describe('RouterProvider core', () => {
 
     fireEvent.click(screen.getByText('Dashboard'));
     expect(window.location.pathname).toBe('/dashboard');
+  });
+
+  it('Link no intercepta modificadores de teclado ni target externo', () => {
+    render(
+      <RouterProvider
+        routes={[
+          {
+            path: '/',
+            component: (
+              <>
+                <Link to="/dashboard">Dashboard</Link>
+                <Link to="/other" target="_blank">
+                  Other
+                </Link>
+              </>
+            ),
+          },
+        ]}
+      >
+        <div>404</div>
+      </RouterProvider>
+    );
+
+    const dashboardLink = screen.getByText('Dashboard').closest('a') as HTMLAnchorElement;
+    const originalHref = dashboardLink.getAttribute('href') ?? '';
+    dashboardLink.removeAttribute('href');
+
+    const ctrlClick = createEvent.click(dashboardLink, { ctrlKey: true });
+    const preventDefaultSpy = vi.spyOn(ctrlClick, 'preventDefault');
+    fireEvent(dashboardLink, ctrlClick);
+
+    dashboardLink.setAttribute('href', originalHref);
+
+    fireEvent.click(screen.getByText('Other'));
+
+    expect(preventDefaultSpy).not.toHaveBeenCalled();
+    expect(window.location.pathname).toBe('/');
   });
 });

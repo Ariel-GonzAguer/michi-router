@@ -19,7 +19,13 @@ describe('Protected component', () => {
   it('muestra loadingComponent cuando isLoading true', () => {
     const auth = { user: null, isLoading: true };
     render(
-      <Protected configObject={{ states: auth, loadingComponent: <div>Loading...</div>, redirectionPath: '/' }}>
+      <Protected
+        configObject={{
+          states: auth,
+          loadingComponent: <div>Loading...</div>,
+          redirectionPath: '/',
+        }}
+      >
         <div>Private</div>
       </Protected>
     );
@@ -49,34 +55,36 @@ describe('Protected component', () => {
   it('muestra defaultMessage correctamente cuando está cargando', () => {
     const auth = { user: null, isLoading: true };
     render(
-      <Protected configObject={{ states: auth, defaultMessage: 'Cargando...', redirectionPath: '/' }}>
+      <Protected
+        configObject={{ states: auth, defaultMessage: 'Cargando...', redirectionPath: '/' }}
+      >
         <div>Private</div>
       </Protected>
     );
-    
+
     expect(screen.getByText('Cargando...')).toBeDefined();
   });
 
   it('maneja configuración inválida correctamente', () => {
     const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    
+
     // Crear un configuración con states nulo para testing
     const invalidConfig = {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test case requires invalid type
       states: null as any,
-      redirectionPath: '/'
+      redirectionPath: '/',
     };
-    
+
     render(
       <Protected configObject={invalidConfig}>
         <div>Private</div>
       </Protected>
     );
-    
+
     expect(consoleSpy).toHaveBeenCalledWith(
       expect.stringContaining('Componente Protected: El objeto de configuración es inválido')
     );
-    
+
     consoleSpy.mockRestore();
   });
 

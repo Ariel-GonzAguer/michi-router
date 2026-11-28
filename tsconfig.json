@@ -8,11 +8,14 @@
     "rootDir": "./src",
     "outDir": "./dist",
     "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
     "moduleResolution": "node16",
     "esModuleInterop": true,
     "skipLibCheck": true
   },
   "include": ["src"],
-  "exclude": ["node_modules", "dist", "src/setupTests.ts", "**/__tests__/**", "**/*.test.*"]
+  "exclude": ["node_modules", "dist", "**/__tests__/**", "**/*.test.*"]
 
 }

@@ -7,6 +7,12 @@ export type {
   RouteParams,
   RouterContextType,
   RouterLocation,
-  RouterProviderProps
+  RouterProviderProps,
 } from './michi-router/types';
-export { Link, RouterProvider, useLocation, useNavigate, useParams } from './michi-router/Michi-router';
+export {
+  Link,
+  RouterProvider,
+  useLocation,
+  useNavigate,
+  useParams,
+} from './michi-router/Michi-router';

@@ -24,16 +24,19 @@
     }
   },
   "sideEffects": false,
+  "engines": {
+    "node": ">=20.19"
+  },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "tsc",
+    "build": "pnpm run build:bundle",
     "prepare": "pnpm run build:bundle",
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
-    "prebuild": "pnpm run clean",
     "test": "vitest --run",
     "test:watch": "vitest --watch",
+    "coverage": "vitest --run --coverage",
     "build:bundle": "pnpm run clean && tsup src/index.ts src/core.ts src/protected.ts --format esm,cjs --minify --dts --out-dir dist --external react --splitting false",
     "size:check": "node scripts/check-size.js",
     "lint": "eslint src/ --ext .ts,.tsx",
@@ -68,13 +71,13 @@
     "@types/react-dom": "18.3.5",
     "@typescript-eslint/eslint-plugin": "^8.65.0",
     "@typescript-eslint/parser": "^8.65.0",
+    "@vitest/coverage-v8": "4.1.12",
     "eslint": "^10.7.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "jsdom": "26.1.0",
     "prettier": "^3.9.6",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "rimraf": "6.0.1",
     "tsup": "8.5.0",
     "typescript": "5.7.3",
     "typescript-eslint": "^8.65.0",

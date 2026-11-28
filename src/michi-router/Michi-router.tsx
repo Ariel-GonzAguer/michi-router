@@ -7,7 +7,12 @@ import type {
   RouterLocation,
   RouterProviderProps,
 } from './types';
-import { matchRoutePath, normalizeBasename, normalizePathname, resolveInternalPath } from './path-utils';
+import {
+  matchRoutePath,
+  normalizeBasename,
+  normalizePathname,
+  resolveInternalPath,
+} from './path-utils';
 
 const isBrowser = typeof window !== 'undefined';
 
@@ -52,9 +57,17 @@ const RouterContext = createContext<RouterContextType>({
   },
 });
 
-export function RouterProvider({ routes, children, notFound, basename, layout: Layout }: RouterProviderProps) {
+export function RouterProvider({
+  routes,
+  children,
+  notFound,
+  basename,
+  layout: Layout,
+}: RouterProviderProps) {
   const normalizedBasename = useMemo(() => normalizeBasename(basename), [basename]);
-  const [location, setLocation] = useState<RouterLocation>(() => getCurrentLocation(normalizedBasename));
+  const [location, setLocation] = useState<RouterLocation>(() =>
+    getCurrentLocation(normalizedBasename)
+  );
 
   useEffect(() => {
     if (!isBrowser) return;
@@ -106,7 +119,7 @@ export function RouterProvider({ routes, children, notFound, basename, layout: L
   }, [location.pathname, routes]);
 
   const params: RouteParams = matchedRoute?.params ?? {};
-  const routeContent = matchedRoute ? matchedRoute.route.component : notFound ?? children;
+  const routeContent = matchedRoute ? matchedRoute.route.component : (notFound ?? children);
 
   return (
     <RouterContext.Provider
@@ -123,7 +136,7 @@ export function RouterProvider({ routes, children, notFound, basename, layout: L
   );
 }
 
-export const Link = ({ to, children, className, onClick, ...rest }: LinkProps) => {
+export const Link = ({ to, children, className, onClick, target, ...rest }: LinkProps) => {
   const { navigate, basename } = useContext(RouterContext);
   const resolved = resolveInternalPath(to, basename);
   const href = resolved ? resolved.browserPath : '#';
@@ -132,9 +145,12 @@ export const Link = ({ to, children, className, onClick, ...rest }: LinkProps) =
     <a
       href={href}
       className={className}
+      target={target}
       onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
         onClick?.(e);
         if (e.defaultPrevented) return;
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (target && target !== '_self') return;
         e.preventDefault();
         navigate(to);
       }}
@@ -149,6 +165,7 @@ export const useNavigate = (): NavigateFn => useContext(RouterContext).navigate;
 
 export const useLocation = (): RouterLocation => useContext(RouterContext).location;
 
-export const useParams = <T extends RouteParams = RouteParams>(): T => useContext(RouterContext).params as T;
+export const useParams = <T extends RouteParams = RouteParams>(): T =>
+  useContext(RouterContext).params as T;
 
 export { RouterContext };

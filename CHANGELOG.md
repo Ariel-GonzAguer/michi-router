@@ -4,6 +4,30 @@ Todas las notas de cambios importantes a este proyecto seguiran el formato
 [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y este proyecto
 sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## 3.3.4 - 28 de noviembre de 2026  
+
+### Corregido
+- `Link`: ya no intercepta Ctrl/Cmd/Shift/Alt+click ni `target` distinto de `_self`, permitiendo abrir enlaces en nuevas pestañas
+- `Protected`: el error por configuración inválida se registra una sola vez (desde un `useEffect`) y ya no redirige cuando la configuración es inválida
+- Tests: el entorno de Vitest fuerza `NODE_ENV=test`, evitando fallos en máquinas con `NODE_ENV=production` global
+
+### Cambiado
+- `AI_AGENT_IMPLEMENTATION.md`: documentado el nuevo comportamiento de `Link` (modificadores de teclado y `target`)
+- `pnpm build` ahora es un alias de `build:bundle` (un solo flujo de build); eliminado `prebuild`
+- TypeScript más estricto: `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`
+- Añadido script `coverage` con umbrales (`@vitest/coverage-v8`)
+- Añadido campo `engines` (node >=20.19)
+- `eslint.config.js` renombrado a `eslint.config.mjs` y `vitest.config.ts` a `.mts` (elimina advertencias de detección de módulo ESM)
+- CI: el job de tests ahora ejecuta `coverage` (con umbrales) en vez de los tests planos
+
+### Eliminado
+- `package-lock.json` obsoleto (proyecto gestionado con pnpm)
+- `publish.sh` y `PUBLISH.md` (restos locales del flujo npm anterior, pendientes de eliminar desde 3.3.0)
+- `.npmignore` (redundante con `files: ["dist"]`)
+- `src/setupTests.ts` (sin referencias)
+- Dependencia `rimraf` (sin uso)
+- `dist/` deja de versionarse en git (se regenera con `prepare`/`prepublishOnly`)
+
 ## 3.3.3 - 26 de octubre de 2026
 
 ### Cambiado

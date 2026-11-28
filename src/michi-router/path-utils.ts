@@ -18,7 +18,8 @@ export const normalizePathname = (value: string): string => {
   if (!trimmed) return '/';
 
   const withLeadingSlash = ensureLeadingSlash(trimmed);
-  const withoutTrailingSlash = withLeadingSlash.length > 1 ? withLeadingSlash.replace(/\/+$/, '') : withLeadingSlash;
+  const withoutTrailingSlash =
+    withLeadingSlash.length > 1 ? withLeadingSlash.replace(/\/+$/, '') : withLeadingSlash;
   return withoutTrailingSlash || '/';
 };
 
@@ -63,7 +64,8 @@ export const resolveInternalPath = (to: string, basename = '/'): ResolvedInterna
 
   const normalizedBasename = normalizeBasename(basename);
   const baseOrigin = typeof window !== 'undefined' ? window.location.origin : FALLBACK_ORIGIN;
-  const baseHref = normalizedBasename === '/' ? `${baseOrigin}/` : `${baseOrigin}${normalizedBasename}/`;
+  const baseHref =
+    normalizedBasename === '/' ? `${baseOrigin}/` : `${baseOrigin}${normalizedBasename}/`;
 
   let parsed: URL;
   try {
@@ -112,6 +114,7 @@ export const matchRoutePath = (routePath: string, currentPath: string): RoutePar
 
   while (routeIndex < routeSegments.length && pathIndex < pathSegments.length) {
     const routeSegment = routeSegments[routeIndex];
+    if (routeSegment === undefined) return null;
 
     if (routeSegment === '*') {
       if (routeIndex !== routeSegments.length - 1) return null;
@@ -122,6 +125,7 @@ export const matchRoutePath = (routePath: string, currentPath: string): RoutePar
     }
 
     const pathSegment = pathSegments[pathIndex];
+    if (pathSegment === undefined) return null;
     if (routeSegment.startsWith(':')) {
       const key = routeSegment.slice(1);
       if (!key) return null;
@@ -134,7 +138,11 @@ export const matchRoutePath = (routePath: string, currentPath: string): RoutePar
     pathIndex += 1;
   }
 
-  if (routeIndex < routeSegments.length && routeSegments[routeIndex] === '*' && routeIndex === routeSegments.length - 1) {
+  if (
+    routeIndex < routeSegments.length &&
+    routeSegments[routeIndex] === '*' &&
+    routeIndex === routeSegments.length - 1
+  ) {
     params['*'] = '';
     routeIndex += 1;
   }
